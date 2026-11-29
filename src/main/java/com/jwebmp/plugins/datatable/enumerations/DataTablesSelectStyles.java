@@ -35,8 +35,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * Note that while the api option disables item selection via Select's built in event handler, it is quote possible to use the API to
  * still provide the end user with the ability to select / deselect items based on your own event handlers.
  */
-public enum DataTablesSelectStyles
-{
+public enum DataTablesSelectStyles {
     /**
      * - Selection can only be performed via the API
      */
@@ -60,9 +59,7 @@ public enum DataTablesSelectStyles
     Multi_Shift;
 
     @Override
-    public String toString()
-    {
-        return name().toLowerCase()
-                     .replace(CHAR_UNDERSCORE, CHAR_PLUS);
+    public String toString() {
+        return name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_PLUS);
     }
 }

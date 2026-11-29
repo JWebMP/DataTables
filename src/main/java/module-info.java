@@ -19,15 +19,40 @@ module com.jwebmp.plugins.datatable {
     requires com.jwebmp.plugins.jquery;
     requires com.guicedee.jsonrepresentation;
 
-    provides IPageConfigurator with DataTablePageConfigurator;
-    provides IGuiceScanModuleInclusions with DataTablesInclusionModule;
+    provides IPageConfigurator with
+            DataTablePageConfigurator;
+    provides IGuiceScanModuleInclusions with
+            DataTablesInclusionModule;
 
-    opens com.jwebmp.plugins.datatable to tools.jackson.databind, com.jwebmp.core, com.google.guice, com.jwebmp.core.angular;
-    opens com.jwebmp.plugins.datatable.enumerations to tools.jackson.databind, com.jwebmp.core, com.google.guice;
-    opens com.jwebmp.plugins.datatable.options to tools.jackson.databind, com.jwebmp.core, com.google.guice;
-    opens com.jwebmp.plugins.datatable.options.buttons to tools.jackson.databind, com.jwebmp.core, com.google.guice;
-    opens com.jwebmp.plugins.datatable.options.responsive to tools.jackson.databind, com.jwebmp.core, com.google.guice;
-    opens com.jwebmp.plugins.datatable.search to tools.jackson.databind, com.jwebmp.core, com.google.guice;
-    opens com.jwebmp.plugins.datatable.options.searchpanes to tools.jackson.databind, com.google.guice, com.jwebmp.core;
-    opens com.jwebmp.plugins.datatable.implementations to com.google.guice;
+    opens com.jwebmp.plugins.datatable to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice,
+            com.jwebmp.core.angular;
+    opens com.jwebmp.plugins.datatable.enumerations to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice;
+    opens com.jwebmp.plugins.datatable.options to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice;
+    opens com.jwebmp.plugins.datatable.options.buttons to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice;
+    opens com.jwebmp.plugins.datatable.options.responsive to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice;
+    opens com.jwebmp.plugins.datatable.search to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice;
+    opens com.jwebmp.plugins.datatable.options.searchpanes to
+            tools.jackson.databind,
+            com.google.guice,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.datatable.implementations to
+            com.google.guice;
 }

@@ -6,8 +6,6 @@ import java.io.Serializable;
  * IOrderType values for defaults, and extensions through Sortable plugin
  */
 @FunctionalInterface
-public interface IOrderDataType
-		extends Serializable
-{
-	String name();
+public interface IOrderDataType extends Serializable {
+    String name();
 }

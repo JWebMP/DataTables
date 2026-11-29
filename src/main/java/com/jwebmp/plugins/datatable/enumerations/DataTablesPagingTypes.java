@@ -24,36 +24,34 @@ package com.jwebmp.plugins.datatable.enumerations;
  * <p>
  * string
  */
-public enum DataTablesPagingTypes
-{
-	/**
-	 * Page number buttons only (1.10.8)
-	 */
-	numbers,
-	/**
-	 * 'Previous' and 'Next' buttons only
-	 */
-	simple,
-	/**
-	 * 'Previous' and 'Next' buttons, plus page numbers
-	 */
-	simple_numbers,
-	/**
-	 * 'First', 'Previous', 'Next' and 'Last' buttons
-	 */
-	full,
-	/**
-	 * 'First', 'Previous', 'Next' and 'Last' buttons, plus page numbers
-	 */
-	full_numbers,
-	/**
-	 * 'First' and 'Last' buttons, plus page numbers
-	 */
-	first_last_numbers;
+public enum DataTablesPagingTypes {
+    /**
+     * Page number buttons only (1.10.8)
+     */
+    numbers,
+    /**
+     * 'Previous' and 'Next' buttons only
+     */
+    simple,
+    /**
+     * 'Previous' and 'Next' buttons, plus page numbers
+     */
+    simple_numbers,
+    /**
+     * 'First', 'Previous', 'Next' and 'Last' buttons
+     */
+    full,
+    /**
+     * 'First', 'Previous', 'Next' and 'Last' buttons, plus page numbers
+     */
+    full_numbers,
+    /**
+     * 'First' and 'Last' buttons, plus page numbers
+     */
+    first_last_numbers;
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

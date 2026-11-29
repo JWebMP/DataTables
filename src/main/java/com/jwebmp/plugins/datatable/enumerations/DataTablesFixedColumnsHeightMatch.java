@@ -5,10 +5,8 @@ package com.jwebmp.plugins.datatable.enumerations;
  * semiauto - whereby the height calculation will be performed once, and the result cached to be used again
  * auto - height matching is performed on every draw (slowest but must accurate).
  */
-public enum DataTablesFixedColumnsHeightMatch
-{
-	none,
-	semiAuto,
-	auto
-
+public enum DataTablesFixedColumnsHeightMatch {
+    none,
+    semiAuto,
+    auto
 }

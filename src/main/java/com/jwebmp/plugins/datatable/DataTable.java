@@ -32,17 +32,15 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
  * @since 2014 09 30
  */
 @SuppressWarnings("MissingClassJavaDoc")
-@ComponentInformation(name = "Data Tables",
+@ComponentInformation(
+        name = "Data Tables",
         description = "The core data tables component",
         url = "https://www.datatables.net/")
-
 @TsDevDependency(value = "@types/pdfmake", version = "*")
-
 @NgImportReference(value = "jszip", reference = "jszip", wrapValueInBraces = false)
 @NgImportReference(value = "pdfmake", reference = "pdfmake", wrapValueInBraces = false)
 @NgImportReference(value = "DataTable", reference = "datatables.net-bs5", wrapValueInBraces = false)
 @NgImportReference(value = "DateTime", reference = "datatables.net-datetime", wrapValueInBraces = false)
-
 @NgImportReference(value = "datatables.net-autofill-bs5", reference = "", direct = true)
 @NgImportReference(value = "datatables.net-buttons-bs5", reference = "", direct = true)
 @NgImportReference(value = "datatables.net-buttons/js/buttons.colVis.mjs", reference = "", direct = true)
@@ -59,32 +57,20 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 @NgImportReference(value = "datatables.net-searchpanes-bs5", reference = "", direct = true)
 @NgImportReference(value = "datatables.net-select-bs5", reference = "", direct = true)
 @NgImportReference(value = "datatables.net-staterestore-bs5", reference = "", direct = true)
-
-
 @NgImportReference(value = "ElementRef, ViewChild", reference = "@angular/core")
-
 @NgImportReference(value = "Location", reference = "@angular/common")
 @NgConstructorParameter("public location: Location")
-
-@NgField("@ViewChild('datatable')\n" +
-        "  private tableRef? : ElementRef;")
+@NgField("@ViewChild('datatable')\n" + "  private tableRef? : ElementRef;")
 @NgField("private datatable? :any;")
-
-
 @NgImportReference(value = "Subscription", reference = "rxjs")
 @NgField("private subscription? : Subscription")
 @NgOnDestroy("this.subscription?.unsubscribe();")
-
 @NgOnDestroy("this.datatable?.destroy();")
-
-
 @NgImportReference(value = "ChangeDetectorRef", reference = "@angular/core")
 @NgConstructorParameter("private cdref : ChangeDetectorRef")
 @NgComponentReference(EventBusListenerDirective.class)
-public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>>
-        extends Table<J>
-        implements IDataTable<T, J>, INgComponent<J>
-{
+public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>> extends Table<J>
+        implements IDataTable<T, J>, INgComponent<J> {
     private INgServiceProvider<?> dataService;
 
     private DataTableOptions<?> options;
@@ -105,35 +91,30 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
      */
     private TableCaption<?> captionOfTable;
 
-
     /**
      * Construct a new interactive table that is theme compatible, with cell spacing and padding as 0. Sets dynamic feature to disabled
      * <p>
      *
      * @param headerGroup The table header group creating for
      */
-    public DataTable(String id, TableHeaderGroup<?> headerGroup)
-    {
+    public DataTable(String id, TableHeaderGroup<?> headerGroup) {
         this(id, headerGroup, null);
     }
 
-    public DataTable(String id, TableHeaderGroup<?> headerGroup, INgServiceProvider<?> dataService)
-    {
+    public DataTable(String id, TableHeaderGroup<?> headerGroup, INgServiceProvider<?> dataService) {
         setHeaderGroup(headerGroup);
         setID(id);
         this.dataService = dataService;
-        if (this.dataService != null)
-        {
-            addConfiguration(AnnotationUtils.getNgComponentReference((Class<? extends IComponent<?>>) dataService.getClass()));
+        if (this.dataService != null) {
+            addConfiguration(
+                    AnnotationUtils.getNgComponentReference((Class<? extends IComponent<?>>) dataService.getClass()));
         }
     }
 
     @Override
-    public List<NgComponentReference> getComponentReferences()
-    {
+    public List<NgComponentReference> getComponentReferences() {
         List<NgComponentReference> out = INgComponent.super.getComponentReferences();
-        if (this.dataService != null)
-        {
+        if (this.dataService != null) {
             out.add(getNgComponentReference((Class<? extends IComponent<?>>) this.dataService.getClass()));
         }
         return out;
@@ -144,59 +125,54 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
      *
      * @return
      */
-    public IDataTable<T, J> asMe()
-    {
+    public IDataTable<T, J> asMe() {
         return this;
     }
 
     @Override
-    public List<String> globalFields()
-    {
+    public List<String> globalFields() {
         return List.of(
                 //  "declare var $:any;"
-        );
+                );
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         addAttribute("#datatable", "");
         super.init();
     }
 
-    public boolean renderTable()
-    {
+    public boolean renderTable() {
         return true;
     }
 
     @Override
-    public List<String> onInit()
-    {
+    public List<String> onInit() {
         List<String> out = INgComponent.super.onInit();
         out.add(
-                //"\t\tthis." + getServiceName() + ".checkData();\n" +
-                "\t\tthis.subscription =  this." + getServiceName() + ".onUpdate\n" +
-                        "" +
-                        "\t\t.subscribe(data => {\n" +
-                        "\t\t\t if (data) {\n" +
+                // "\t\tthis." + getServiceName() + ".checkData();\n" +
+                "\t\tthis.subscription =  this." + getServiceName() + ".onUpdate\n" + ""
+                        + "\t\t.subscribe(data => {\n"
+                        + "\t\t\t if (data) {\n"
+                        +
                         //   "                alert('new data in');\n" +
-                        "\t\t\t\tthis.cdref.detectChanges();\n" +
+                        "\t\t\t\tthis.cdref.detectChanges();\n"
+                        +
                         //   "\t\t\t\tthis.isNew = true;\n" +
                         // "\t\t\t\tthis.datatable.destroy();" +
 
-                        (!renderTable() ? "" :
-                                "\t\t\t\tsetTimeout(()=> {\n" +
-                                        "                     this.datatable = new DataTable('#' + this.tableRef?.nativeElement.id, {...this.dtOptions});\n" +
-                                        "                },50);\n"
-                        ) +
-                        "\t\t\t}\n" +
-                        "\t\t});\n");
+                        (!renderTable()
+                                ? ""
+                                : "\t\t\t\tsetTimeout(()=> {\n"
+                                        + "                     this.datatable = new DataTable('#' + this.tableRef?.nativeElement.id, {...this.dtOptions});\n"
+                                        + "                },50);\n")
+                        + "\t\t\t}\n"
+                        + "\t\t});\n");
         return out;
     }
 
     @Override
-    public List<String> methods()
-    {
+    public List<String> methods() {
         List<String> out = INgComponent.super.methods();
         out.add("""
                 public renderTable() {
@@ -208,8 +184,7 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
     }
 
     @Override
-    public List<String> constructorBody()
-    {
+    public List<String> constructorBody() {
         List<String> out = INgComponent.super.constructorBody();
 
         //	out.add("this." + getServiceName() + ".checkData();");
@@ -217,36 +192,33 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
     }
 
     @Override
-    public List<String> afterViewInit()
-    {
+    public List<String> afterViewInit() {
         List<String> strings = INgComponent.super.afterViewInit();
         strings.add("this." + getServiceName() + ".checkData();");
         return strings;
     }
 
     @Override
-    public List<String> afterViewChecked()
-    {
+    public List<String> afterViewChecked() {
         List<String> out = INgComponent.super.afterViewInit();
-		/*	out.add("if(this.isNew && this." + getServiceName() + "." + dataService.getAnnotation().variableName() + ".length > 0) {\n" +
-			        "            try {\n" +
-			        "                this.datatable = $('#' + this.tableRef?.nativeElement.id).DataTable({\n" +
-			        "                    ...this.dtOptions\n" +
-			        "                });\n" +
-			        "            } catch (e) {\n" +
-			        "                console.log('error on dt', e);\n" +
-			        "            }\n" +
-			        "            this.isNew = false;\n" +
-			        "        }");*/
-        //out.add("this." + getServiceName() + ".fetchData();");
+        /*	out.add("if(this.isNew && this." + getServiceName() + "." + dataService.getAnnotation().variableName() + ".length > 0) {\n" +
+        "            try {\n" +
+        "                this.datatable = $('#' + this.tableRef?.nativeElement.id).DataTable({\n" +
+        "                    ...this.dtOptions\n" +
+        "                });\n" +
+        "            } catch (e) {\n" +
+        "                console.log('error on dt', e);\n" +
+        "            }\n" +
+        "            this.isNew = false;\n" +
+        "        }");*/
+        // out.add("this." + getServiceName() + ".fetchData();");
         return out;
     }
 
     @Override
-    public List<String> afterContentChecked()
-    {
+    public List<String> afterContentChecked() {
         List<String> out = INgComponent.super.afterContentChecked();
-        //out.add("this.cdref.detectChanges();");
+        // out.add("this.cdref.detectChanges();");
         return out;
     }
 
@@ -256,8 +228,7 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
      * @return
      */
     @Override
-    public TableRow<?> addDataRow()
-    {
+    public TableRow<?> addDataRow() {
         return addDataRow("data");
     }
 
@@ -267,45 +238,40 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
      * @return
      */
     @Override
-    public TableRow<?> addDataRow(String innerLoopVariableName)
-    {
-        //addAttribute("*ngIf",getServiceName() + "." + dataService.getAnnotation().variableName() + "[0]");
-        TableRow<?> tableRow = new TableRow<>().addAttribute("*ngFor", "let " + innerLoopVariableName + " of " + getServiceName() + "." + dataService.getAnnotation()
-                .variableName());
+    public TableRow<?> addDataRow(String innerLoopVariableName) {
+        // addAttribute("*ngIf",getServiceName() + "." + dataService.getAnnotation().variableName() + "[0]");
+        TableRow<?> tableRow = new TableRow<>()
+                .addAttribute(
+                        "*ngFor",
+                        "let " + innerLoopVariableName + " of " + getServiceName() + "."
+                                + dataService.getAnnotation().variableName());
         getBodyGroup().add(tableRow);
         return tableRow;
     }
 
-
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         List<String> out = INgComponent.super.fields();
         out.add("private dtOptions :any = " + getOptions().toJson() + ";");
         return out;
     }
 
-    public boolean resetProviderOnDestroy()
-    {
+    public boolean resetProviderOnDestroy() {
         return true;
     }
 
     @Override
-    public List<String> onDestroy()
-    {
+    public List<String> onDestroy() {
         List<String> out = INgComponent.super.onDestroy();
-        if (resetProviderOnDestroy())
-        {
+        if (resetProviderOnDestroy()) {
             out.add("this." + getServiceName() + ".reset();");
         }
         return out;
     }
 
     @Override
-    public DataTableOptions<?> getOptions()
-    {
-        if (options == null)
-        {
+    public DataTableOptions<?> getOptions() {
+        if (options == null) {
             options = new DataTableOptions<>();
         }
         return options;
@@ -313,76 +279,56 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
 
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addCopyButton(String className)
-    {
+    public J addCopyButton(String className) {
         DataTablesButtonButtonsOptions dt = new DataTablesButtonButtonsOptions<>().setExtend(DataTableButtons.Copy);
-        if (className != null)
-        {
+        if (className != null) {
             dt.setClassName(className);
         }
-        getOptions()
-                .getButtons()
-                .add(dt);
+        getOptions().getButtons().add(dt);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addCsvButton(String className)
-    {
+    public J addCsvButton(String className) {
         DataTablesButtonButtonsOptions dt = new DataTablesButtonButtonsOptions<>().setExtend(DataTableButtons.Csv);
-        if (className != null)
-        {
+        if (className != null) {
             dt.setClassName(className);
         }
-        getOptions()
-                .getButtons()
-                .add(dt);
+        getOptions().getButtons().add(dt);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addExcelButton(String className)
-    {
+    public J addExcelButton(String className) {
         DataTablesButtonButtonsOptions dt = new DataTablesButtonButtonsOptions<>().setExtend(DataTableButtons.Excel);
-        if (className != null)
-        {
+        if (className != null) {
             dt.setClassName(className);
         }
-        getOptions()
-                .getButtons()
-                .add(dt);
+        getOptions().getButtons().add(dt);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addPdfButton(String className)
-    {
+    public J addPdfButton(String className) {
         DataTablesButtonButtonsOptions dt = new DataTablesButtonButtonsOptions<>().setExtend(DataTableButtons.Pdf);
-        if (className != null)
-        {
+        if (className != null) {
             dt.setClassName(className);
         }
-        getOptions()
-                .getButtons()
-                .add(dt);
+        getOptions().getButtons().add(dt);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
     @NotNull
-    public J addPrintButton(String className)
-    {
+    public J addPrintButton(String className) {
         DataTablesButtonButtonsOptions dt = new DataTablesButtonButtonsOptions<>().setExtend(DataTableButtons.Print);
-        if (className != null)
-        {
+        if (className != null) {
             dt.setClassName(className);
         }
-        getOptions()
-                .getButtons()
-                .add(dt);
+        getOptions().getButtons().add(dt);
         return (J) this;
     }
 
@@ -393,10 +339,8 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
      */
     @Override
     @NotNull
-    public TableHeaderGroup<?> getHeaderGroup()
-    {
-        if (headerGroup == null)
-        {
+    public TableHeaderGroup<?> getHeaderGroup() {
+        if (headerGroup == null) {
             setHeaderGroup(new TableHeaderGroup<>());
         }
         return headerGroup;
@@ -411,12 +355,10 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
     @Override
     @SuppressWarnings({"unchecked"})
     @NotNull
-    public J setHeaderGroup(TableHeaderGroup<?> headerGroup)
-    {
+    public J setHeaderGroup(TableHeaderGroup<?> headerGroup) {
         getChildren().remove(this.headerGroup);
         this.headerGroup = headerGroup;
-        if (!getChildren().contains(headerGroup))
-        {
+        if (!getChildren().contains(headerGroup)) {
             add(headerGroup);
         }
 
@@ -430,10 +372,8 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
      */
     @Override
     @NotNull
-    public TableFooterGroup<?> getFooterGroup()
-    {
-        if (footerGroup == null)
-        {
+    public TableFooterGroup<?> getFooterGroup() {
+        if (footerGroup == null) {
             setFooterGroup(new TableFooterGroup<>());
         }
         return footerGroup;
@@ -448,12 +388,10 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
     @Override
     @SuppressWarnings({"unchecked"})
     @NotNull
-    public J setFooterGroup(TableFooterGroup<?> footerGroup)
-    {
+    public J setFooterGroup(TableFooterGroup<?> footerGroup) {
         getChildren().remove(this.footerGroup);
         this.footerGroup = footerGroup;
-        if (!getChildren().contains(footerGroup))
-        {
+        if (!getChildren().contains(footerGroup)) {
             add(footerGroup);
         }
         return (J) this;
@@ -466,10 +404,8 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
      */
     @Override
     @NotNull
-    public TableBodyGroup<?> getBodyGroup()
-    {
-        if (bodyGroup == null)
-        {
+    public TableBodyGroup<?> getBodyGroup() {
+        if (bodyGroup == null) {
             setBodyGroup(new TableBodyGroup<>());
         }
         return bodyGroup;
@@ -481,10 +417,8 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
      * @return
      */
     @Override
-    public TableCaption<?> getCaptionOfTable()
-    {
-        if (captionOfTable == null)
-        {
+    public TableCaption<?> getCaptionOfTable() {
+        if (captionOfTable == null) {
             setCaptionOfTable(new TableCaption<>(null));
         }
         return captionOfTable;
@@ -498,8 +432,7 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
     @Override
     @SuppressWarnings({"unchecked"})
     @NotNull
-    public J setCaptionOfTable(TableCaption<?> captionOfTable)
-    {
+    public J setCaptionOfTable(TableCaption<?> captionOfTable) {
         this.captionOfTable = captionOfTable;
         return (J) this;
     }
@@ -513,25 +446,20 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
     @Override
     @SuppressWarnings({"unchecked"})
     @NotNull
-    public J setBodyGroup(TableBodyGroup<?> bodyGroup)
-    {
+    public J setBodyGroup(TableBodyGroup<?> bodyGroup) {
         bodyGroup.setID(getID() + "_bodygroup");
         getChildren().remove(this.bodyGroup);
         this.bodyGroup = bodyGroup;
-        if (!getChildren().contains(bodyGroup))
-        {
+        if (!getChildren().contains(bodyGroup)) {
             add(bodyGroup);
         }
         return (J) this;
     }
 
-    public String getServiceName()
-    {
-        if (dataService == null)
-        {
+    public String getServiceName() {
+        if (dataService == null) {
             return "dataTableDataService";
         }
-        return dataService.getAnnotation()
-                .referenceName();
+        return dataService.getAnnotation().referenceName();
     }
 }

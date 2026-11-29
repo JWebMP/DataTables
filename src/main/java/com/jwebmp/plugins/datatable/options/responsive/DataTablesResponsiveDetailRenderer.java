@@ -26,32 +26,30 @@ package com.jwebmp.plugins.datatable.options.responsive;
  * tableAll - Show the data for all columns (regardless of if they have been hidden or not) in a table.
  * Single option: tableClass - the class name to apply to the created table.
  */
-public enum DataTablesResponsiveDetailRenderer
-{
-	/**
-	 * The built in options are:
-	 * <p>
-	 * listHidden - Show the data that has been hidden in an ul / li list.
-	 * No additional options
-	 * Default renderer
-	 * tableAll - Show the data for all columns (regardless of if they have been hidden or not) in a table.
-	 * Single option: tableClass - the class name to apply to the created table.
-	 */
-	listHidden,
-	/**
-	 * The built in options are:
-	 * <p>
-	 * listHidden - Show the data that has been hidden in an ul / li list.
-	 * No additional options
-	 * Default renderer
-	 * tableAll - Show the data for all columns (regardless of if they have been hidden or not) in a table.
-	 * Single option: tableClass - the class name to apply to the created table.
-	 */
-	tableAll;
+public enum DataTablesResponsiveDetailRenderer {
+    /**
+     * The built in options are:
+     * <p>
+     * listHidden - Show the data that has been hidden in an ul / li list.
+     * No additional options
+     * Default renderer
+     * tableAll - Show the data for all columns (regardless of if they have been hidden or not) in a table.
+     * Single option: tableClass - the class name to apply to the created table.
+     */
+    listHidden,
+    /**
+     * The built in options are:
+     * <p>
+     * listHidden - Show the data that has been hidden in an ul / li list.
+     * No additional options
+     * Default renderer
+     * tableAll - Show the data for all columns (regardless of if they have been hidden or not) in a table.
+     * Single option: tableClass - the class name to apply to the created table.
+     */
+    tableAll;
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

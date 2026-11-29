@@ -10,16 +10,13 @@ package com.jwebmp.plugins.datatable.enumerations;
  * The behaviour you might wish to use can be configured through this option. For applications where end users are used to Excel's
  * behaviour you might wish to use the default, while for more general use the tab-only option might be appropriate.
  */
-public enum DataTableKeyTableEditorKeys
-{
-	Naviation_Only,
-	Tab_Only
-	;
+public enum DataTableKeyTableEditorKeys {
+    Naviation_Only,
+    Tab_Only;
 
-	@Override
-	public String toString()
-	{
+    @Override
+    public String toString() {
 
-		return name().toLowerCase();
-	}
+        return name().toLowerCase();
+    }
 }

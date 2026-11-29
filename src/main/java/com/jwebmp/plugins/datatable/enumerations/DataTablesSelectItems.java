@@ -17,39 +17,37 @@ package com.jwebmp.plugins.datatable.enumerations;
  * column - select columns
  * cell - select cells
  */
-public enum DataTablesSelectItems
-{
-	/**
-	 * Description:
-	 * This option can take one of the following values:
-	 * <p>
-	 * row - select rows
-	 * column - select columns
-	 * cell - select cells
-	 */
-	Row,
-	/**
-	 * Description:
-	 * This option can take one of the following values:
-	 * <p>
-	 * row - select rows
-	 * column - select columns
-	 * cell - select cells
-	 */
-	Cell,
-	/**
-	 * Description:
-	 * This option can take one of the following values:
-	 * <p>
-	 * row - select rows
-	 * column - select columns
-	 * cell - select cells
-	 */
-	Column;
+public enum DataTablesSelectItems {
+    /**
+     * Description:
+     * This option can take one of the following values:
+     * <p>
+     * row - select rows
+     * column - select columns
+     * cell - select cells
+     */
+    Row,
+    /**
+     * Description:
+     * This option can take one of the following values:
+     * <p>
+     * row - select rows
+     * column - select columns
+     * cell - select cells
+     */
+    Cell,
+    /**
+     * Description:
+     * This option can take one of the following values:
+     * <p>
+     * row - select rows
+     * column - select columns
+     * cell - select cells
+     */
+    Column;
 
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }
