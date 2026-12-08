@@ -1,0 +1,47 @@
+JWebMP datatables
+Copyright (c) JWebMP contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This plugin declares the following third-party libraries as npm dependencies. They are
+downloaded by the application build and are not redistributed in this artifact; each remains
+under its own licence.
+
+  datatables.net - MIT - https://datatables.net
+  datatables.net-autofill-bs5 - MIT - https://datatables.net
+  datatables.net-autofill-dt - MIT - https://datatables.net
+  datatables.net-bs5 - MIT - https://datatables.net
+  datatables.net-buttons - MIT - https://datatables.net
+  datatables.net-buttons-bs5 - MIT - https://datatables.net
+  datatables.net-buttons-dt - MIT - https://datatables.net
+  datatables.net-colreorder-bs5 - MIT - https://datatables.net
+  datatables.net-colreorder-dt - MIT - https://datatables.net
+  datatables.net-datetime - MIT - https://github.com/DataTables/DateTime#readme
+  datatables.net-dt - MIT - https://datatables.net
+  datatables.net-fixedcolumns-bs5 - MIT - https://datatables.net
+  datatables.net-fixedcolumns-dt - MIT - https://datatables.net
+  datatables.net-fixedheader-bs5 - MIT - https://datatables.net
+  datatables.net-fixedheader-dt - MIT - https://datatables.net
+  datatables.net-responsive-bs5 - MIT - https://datatables.net
+  datatables.net-responsive-dt - MIT - https://datatables.net
+  datatables.net-rowgroup-bs5 - MIT - https://datatables.net
+  datatables.net-rowgroup-dt - MIT - https://datatables.net
+  datatables.net-rowreorder-bs5 - MIT - https://datatables.net
+  datatables.net-rowreorder-dt - MIT - https://datatables.net
+  datatables.net-scroller-bs5 - MIT - https://datatables.net
+  datatables.net-scroller-dt - MIT - https://datatables.net
+  datatables.net-searchbuilder-bs5 - MIT - https://datatables.net
+  datatables.net-searchbuilder-dt - MIT - https://datatables.net
+  datatables.net-searchpanes-bs5 - SEE LICENSE IN License.txt - https://datatables.net
+  datatables.net-searchpanes-dt - SEE LICENSE IN License.txt - https://datatables.net
+  datatables.net-select-bs5 - MIT - https://datatables.net
+  datatables.net-select-dt - MIT - https://datatables.net
+  datatables.net-staterestore-bs5 - MIT - https://datatables.net
+  datatables.net-staterestore-dt - MIT - https://datatables.net
+  jszip - (MIT OR GPL-3.0-or-later) - https://github.com/Stuk/jszip#readme
+  pdfmake - MIT - http://pdfmake.org
+
+Licence of the following libraries must be confirmed or obtained separately before use:
+  datatables.net-searchpanes-bs5 (SEE LICENSE IN License.txt)
+  datatables.net-searchpanes-dt (SEE LICENSE IN License.txt)
+  jszip ((MIT OR GPL-3.0-or-later))
