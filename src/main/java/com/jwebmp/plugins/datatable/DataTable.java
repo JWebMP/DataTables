@@ -14,11 +14,13 @@ import com.jwebmp.core.base.angular.client.services.interfaces.INgServiceProvide
 import com.jwebmp.core.base.html.*;
 import com.jwebmp.core.plugins.ComponentInformation;
 import com.jwebmp.plugins.datatable.enumerations.DataTableButtons;
+import com.jwebmp.plugins.datatable.enumerations.DataTableThemes;
 import com.jwebmp.plugins.datatable.options.DataTableOptions;
 import com.jwebmp.plugins.datatable.options.buttons.DataTablesButtonButtonsOptions;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.List;
+import java.util.Objects;
 
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getNgComponentReference;
 
@@ -39,24 +41,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 @TsDevDependency(value = "@types/pdfmake", version = "*")
 @NgImportReference(value = "jszip", reference = "jszip", wrapValueInBraces = false)
 @NgImportReference(value = "pdfmake", reference = "pdfmake", wrapValueInBraces = false)
-@NgImportReference(value = "DataTable", reference = "datatables.net-bs5", wrapValueInBraces = false)
 @NgImportReference(value = "DateTime", reference = "datatables.net-datetime", wrapValueInBraces = false)
-@NgImportReference(value = "datatables.net-autofill-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-buttons-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-buttons/js/buttons.colVis.mjs", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-buttons/js/buttons.html5.mjs", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-buttons/js/buttons.print.mjs", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-colreorder-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-fixedcolumns-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-fixedheader-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-responsive-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-rowgroup-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-rowreorder-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-scroller-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-searchbuilder-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-searchpanes-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-select-bs5", reference = "", direct = true)
-@NgImportReference(value = "datatables.net-staterestore-bs5", reference = "", direct = true)
 @NgImportReference(value = "ElementRef, ViewChild", reference = "@angular/core")
 @NgImportReference(value = "Location", reference = "@angular/common")
 @NgConstructorParameter("public location: Location")
@@ -71,7 +56,38 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 @NgComponentReference(EventBusListenerDirective.class)
 public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>> extends Table<J>
         implements IDataTable<T, J>, INgComponent<J> {
+    /**
+     * The extension packages that exist as a {@code datatables.net-<name>-<theme>} build for every supported theme.
+     */
+    private static final List<String> THEME_EXTENSIONS = List.of(
+            "autofill",
+            "buttons",
+            "colreorder",
+            "fixedcolumns",
+            "fixedheader",
+            "responsive",
+            "rowgroup",
+            "rowreorder",
+            "scroller",
+            "searchbuilder",
+            "searchpanes",
+            "select",
+            "staterestore");
+
+    /**
+     * The theme independent Buttons modules that ship inside {@code datatables.net-buttons}.
+     */
+    private static final List<String> BUTTONS_MODULES =
+            List.of("buttons.colVis.mjs", "buttons.html5.mjs", "buttons.print.mjs");
+
+    private static final char NEW_LINE = (char) 10;
+
     private INgServiceProvider<?> dataService;
+
+    /**
+     * The theme build that is imported into the generated component, Bootstrap 5 unless changed
+     */
+    private DataTableThemes theme = DataTableThemes.Bootstrap;
 
     private DataTableOptions<?> options;
     /**
@@ -144,6 +160,65 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
 
     public boolean renderTable() {
         return true;
+    }
+
+    /**
+     * The theme build of DataTables that is imported into the generated component.
+     *
+     * @return the theme, {@link DataTableThemes#Bootstrap} (the {@code -bs5} packages) unless changed
+     */
+    @NotNull
+    public DataTableThemes getTheme() {
+        return theme;
+    }
+
+    /**
+     * Selects the theme build of DataTables that the generated component imports. Bootstrap (the default) imports
+     * {@code datatables.net-bs5} and the {@code -bs5} extensions, DataTables imports {@code datatables.net-dt} and the
+     * {@code -dt} extensions. No stylesheet is added: the theme's CSS ({@code dataTables.bootstrap5.css} or
+     * {@code dataTables.dataTables.css}) is supplied by the application.
+     *
+     * @param theme {@link DataTableThemes#Bootstrap} or {@link DataTableThemes#DataTables}
+     * @return this table
+     * @throws NullPointerException     when the theme is null
+     * @throws IllegalArgumentException when the theme has no supported npm build ({@link DataTableThemes#Bootstrap4},
+     *                                  {@link DataTableThemes#JQueryUI})
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setTheme(@NotNull DataTableThemes theme) {
+        Objects.requireNonNull(theme, "A data table theme is required");
+        if (theme.getNpmSuffix() == null) {
+            throw new IllegalArgumentException("DataTables theme " + theme + " has no supported npm build; use "
+                    + DataTableThemes.Bootstrap + " or " + DataTableThemes.DataTables);
+        }
+        this.theme = theme;
+        return (J) this;
+    }
+
+    /**
+     * Renders the theme dependent imports. The core and every extension are imported for the selected theme only.
+     * They are rendered as plain statements because the generated component imports of a side effect module cannot be
+     * expressed through {@code @NgImportReference(direct = true)}, which the component renderer turns into
+     * {@code import {name} from ''}.
+     */
+    @Override
+    public String renderBeforeClass() {
+        String suffix = theme.getNpmSuffix();
+        StringBuilder out = new StringBuilder();
+        out.append("import DataTable from 'datatables.net-").append(suffix).append("';").append(NEW_LINE);
+        for (String extension : THEME_EXTENSIONS) {
+            out.append("import 'datatables.net-")
+                    .append(extension)
+                    .append('-')
+                    .append(suffix)
+                    .append("';")
+                    .append(NEW_LINE);
+        }
+        for (String module : BUTTONS_MODULES) {
+            out.append("import 'datatables.net-buttons/js/").append(module).append("';").append(NEW_LINE);
+        }
+        return out.toString();
     }
 
     @Override

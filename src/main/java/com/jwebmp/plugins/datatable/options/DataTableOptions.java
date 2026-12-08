@@ -5,6 +5,7 @@ import com.jwebmp.core.htmlbuilder.css.measurement.MeasurementCSSImpl;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import com.jwebmp.core.htmlbuilder.javascript.JavascriptLiteralFunction;
 import com.jwebmp.plugins.datatable.*;
+import com.jwebmp.plugins.datatable.enumerations.DataTableSorts;
 import com.jwebmp.plugins.datatable.enumerations.DataTableThemes;
 import com.jwebmp.plugins.datatable.enumerations.DataTablesPagingTypes;
 import com.jwebmp.plugins.datatable.options.buttons.DataTablesButtonButtonsOptions;
@@ -167,6 +168,15 @@ public class DataTableOptions<J extends DataTableOptions<J>> extends JavaScriptP
      * true
      */
     private Boolean orderMulti;
+
+    /**
+     * orderSince: DataTables 1.10
+     * Initial order (sort) to apply to the table.
+     * <p>
+     * Each entry is a pair of the column index and the direction, {@code [[1, "desc"]]}. An empty list disables the
+     * initial sort so that the rows keep the order in which they were supplied.
+     */
+    private List<List<Object>> order;
     /**
      * Feature control ordering (sorting) abilities in DataTables.
      */
@@ -1272,6 +1282,46 @@ public class DataTableOptions<J extends DataTableOptions<J>> extends JavaScriptP
     @NotNull
     public J setOrdering(Boolean ordering) {
         this.ordering = ordering;
+        return (J) this;
+    }
+
+    /**
+     * The initial order (sort) of the table, as column index and direction pairs
+     *
+     * @return the initial order, or null when DataTables should apply its default (first column ascending)
+     */
+    public List<List<Object>> getOrder() {
+        return order;
+    }
+
+    /**
+     * Sets the initial order (sort) of the table. An empty list renders {@code order: []}, which keeps the supplied row
+     * order.
+     *
+     * @param order column index and direction pairs
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J setOrder(List<List<Object>> order) {
+        this.order = order;
+        return (J) this;
+    }
+
+    /**
+     * Appends one column to the initial order of the table, applied after any column already added.
+     *
+     * @param column    the zero based column index to sort on
+     * @param direction the direction to sort in
+     * @return this
+     */
+    @SuppressWarnings("unchecked")
+    @NotNull
+    public J addOrder(int column, @NotNull DataTableSorts direction) {
+        if (this.order == null) {
+            this.order = new ArrayList<>();
+        }
+        this.order.add(List.of(column, direction.toString()));
         return (J) this;
     }
 

@@ -26,6 +26,21 @@ public enum DataTableThemes {
     }
 
     /**
+     * Returns the suffix of the npm theme build for this theme, such as {@code bs5} for
+     * {@code datatables.net-bs5} and {@code datatables.net-buttons-bs5}. Only the DataTables 2.x builds that this
+     * plugin declares as dependencies are supported by {@link com.jwebmp.plugins.datatable.DataTable#setTheme}.
+     *
+     * @return the npm suffix, or null when no supported npm build exists for this theme
+     */
+    public String getNpmSuffix() {
+        return switch (this) {
+            case DataTables -> "dt";
+            case Bootstrap -> "bs5";
+            case Bootstrap4, JQueryUI -> null;
+        };
+    }
+
+    /**
      * Returns the short name data for the given theme
      *
      * @return
