@@ -522,8 +522,7 @@ public class DataTableOptions<J extends DataTableOptions<J>> extends JavaScriptP
     /**
      * The list of columns
      */
-    @JsonProperty("columns")
-    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    @JsonIgnore
     private List<DataTableColumnOptions<?>> columns;
     /**
      * autoFillSince: AutoFill 2.0.0
@@ -2528,6 +2527,36 @@ public class DataTableOptions<J extends DataTableOptions<J>> extends JavaScriptP
             return null;
         }
         return sb.toString();
+    }
+
+    /**
+     * The columns that are defined by position, rendered as the {@code columns} option: DataTables reads that array one entry per
+     * column, in order, and ignores a {@code targets} inside it, so a column that names its target is not one of these.
+     *
+     * @return the columns without a target, null when there are none
+     */
+    @JsonProperty("columns")
+    @JsonInclude(NON_EMPTY)
+    private List<DataTableColumnOptions<?>> positionalColumns() {
+        if (columns == null) {
+            return null;
+        }
+        return columns.stream().filter(c -> c.getTargets() == null).toList();
+    }
+
+    /**
+     * The columns that name their target column, rendered as the {@code columnDefs} option, which is the option of DataTables that
+     * applies a definition to the columns it targets.
+     *
+     * @return the columns with a target, null when there are none
+     */
+    @JsonProperty("columnDefs")
+    @JsonInclude(NON_EMPTY)
+    private List<DataTableColumnOptions<?>> targetedColumns() {
+        if (columns == null) {
+            return null;
+        }
+        return columns.stream().filter(c -> c.getTargets() != null).toList();
     }
 
     /**
