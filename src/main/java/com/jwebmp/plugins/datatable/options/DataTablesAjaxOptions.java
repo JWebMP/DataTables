@@ -121,6 +121,12 @@ public class DataTablesAjaxOptions<J extends DataTablesAjaxOptions<J>> extends J
         return dataSrc;
     }
 
+    /**
+     * Sets the property of the Ajax response that holds the data array.
+     *
+     * @param dataSrc the property name, or an empty string for a bare array
+     * @return this options object
+     */
     @SuppressWarnings("unchecked")
     @NotNull
     public J setDataSrc(String dataSrc) {

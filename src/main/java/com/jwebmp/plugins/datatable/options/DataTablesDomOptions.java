@@ -54,6 +54,11 @@ public enum DataTablesDomOptions implements IDataTableDomOptionType<DataTablesDo
         return options;
     }
 
+    /**
+     * The default layout: filtering and length control on top, the table, and information and pagination at the bottom.
+     *
+     * @return the ordered layout elements
+     */
     public static List<IDataTableDomOptionType<?>> getDefault() {
         List<IDataTableDomOptionType<?>> options = new ArrayList<>();
         options.add(StartDiv);
@@ -80,6 +85,11 @@ public enum DataTablesDomOptions implements IDataTableDomOptionType<DataTablesDo
         return options;
     }
 
+    /**
+     * A layout with filtering, length, pagination and information above the table, and pagination and information below it.
+     *
+     * @return the ordered layout elements
+     */
     @SuppressWarnings("Duplicates")
     public static List<IDataTableDomOptionType<?>> getDefaultTopAndBottom() {
         List<IDataTableDomOptionType<?>> options = new ArrayList<>();
@@ -111,6 +121,11 @@ public enum DataTablesDomOptions implements IDataTableDomOptionType<DataTablesDo
         return options;
     }
 
+    /**
+     * The top and bottom layout using Bootstrap row sections.
+     *
+     * @return the ordered layout elements
+     */
     @SuppressWarnings("Duplicates")
     public static List<IDataTableDomOptionType<?>> getDefaultTopAndBottomBS() {
         List<IDataTableDomOptionType<?>> options = new ArrayList<>();
@@ -142,6 +157,11 @@ public enum DataTablesDomOptions implements IDataTableDomOptionType<DataTablesDo
         return options;
     }
 
+    /**
+     * The top and bottom layout using justified Bootstrap row sections.
+     *
+     * @return the ordered layout elements
+     */
     @SuppressWarnings("Duplicates")
     public static List<IDataTableDomOptionType<?>> getDefaultTopAndBottomBSJustified() {
         List<IDataTableDomOptionType<?>> options = new ArrayList<>();
@@ -173,6 +193,12 @@ public enum DataTablesDomOptions implements IDataTableDomOptionType<DataTablesDo
         return options;
     }
 
+    /**
+     * Reads a DataTables {@code dom} string into the matching layout options, one per recognised identifier character.
+     *
+     * @param input the {@code dom} string
+     * @return the matching options in order of appearance
+     */
     public List<DataTablesDomOptions> fromString(String input) {
         List<DataTablesDomOptions> returnable = new ArrayList<>();
         char[] chars = input.toCharArray();

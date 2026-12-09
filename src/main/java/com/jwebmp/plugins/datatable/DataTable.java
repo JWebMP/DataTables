@@ -158,6 +158,11 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
         super.init();
     }
 
+    /**
+     * Whether the table markup itself is rendered; subclasses may override to suppress it.
+     *
+     * @return {@code true} by default
+     */
     public boolean renderTable() {
         return true;
     }
@@ -331,6 +336,11 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
         return out;
     }
 
+    /**
+     * Whether the data service provider is reset when the Angular component is destroyed.
+     *
+     * @return {@code true} by default; override to keep the provider state between navigations
+     */
     public boolean resetProviderOnDestroy() {
         return true;
     }
@@ -352,6 +362,12 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
         return options;
     }
 
+    /**
+     * Adds the Buttons extension copy button to the table.
+     *
+     * @param className optional CSS class for the button, ignored when {@code null}
+     * @return this component
+     */
     @SuppressWarnings("unchecked")
     @NotNull
     public J addCopyButton(String className) {
@@ -363,6 +379,12 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
         return (J) this;
     }
 
+    /**
+     * Adds the Buttons extension CSV export button to the table.
+     *
+     * @param className optional CSS class for the button, ignored when {@code null}
+     * @return this component
+     */
     @SuppressWarnings("unchecked")
     @NotNull
     public J addCsvButton(String className) {
@@ -374,6 +396,12 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
         return (J) this;
     }
 
+    /**
+     * Adds the Buttons extension Excel export button to the table.
+     *
+     * @param className optional CSS class for the button, ignored when {@code null}
+     * @return this component
+     */
     @SuppressWarnings("unchecked")
     @NotNull
     public J addExcelButton(String className) {
@@ -385,6 +413,12 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
         return (J) this;
     }
 
+    /**
+     * Adds the Buttons extension PDF export button to the table.
+     *
+     * @param className optional CSS class for the button, ignored when {@code null}
+     * @return this component
+     */
     @SuppressWarnings("unchecked")
     @NotNull
     public J addPdfButton(String className) {
@@ -396,6 +430,12 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
         return (J) this;
     }
 
+    /**
+     * Adds the Buttons extension print button to the table.
+     *
+     * @param className optional CSS class for the button, ignored when {@code null}
+     * @return this component
+     */
     @SuppressWarnings("unchecked")
     @NotNull
     public J addPrintButton(String className) {
@@ -531,6 +571,11 @@ public abstract class DataTable<T extends TableRow<?>, J extends DataTable<T, J>
         return (J) this;
     }
 
+    /**
+     * The name of the Angular data service injected into the component.
+     *
+     * @return the reference name of the configured data service, or {@code dataTableDataService} when none is set
+     */
     public String getServiceName() {
         if (dataService == null) {
             return "dataTableDataService";

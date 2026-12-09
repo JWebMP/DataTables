@@ -244,7 +244,7 @@ public class DataTableColumnOptions<J extends DataTableColumnOptions<J>> extends
     /**
      * Configure column specific search pane settings
      */
-    private DataTablesSearchPanesOptions searchPanes;
+    private DataTablesSearchPanesOptions<?> searchPanes;
 
     /**
      * This columnDefs.targets option provides the information required by DataTables for which columns in the table the column definition
@@ -294,6 +294,12 @@ public class DataTableColumnOptions<J extends DataTableColumnOptions<J>> extends
         return name;
     }
 
+    /**
+     * Sets the column name, used to select the column by name through the DataTables API.
+     *
+     * @param name the column name
+     * @return this options object
+     */
     @SuppressWarnings({"unchecked"})
     @NotNull
     public J setName(String name) {
@@ -904,29 +910,47 @@ public class DataTableColumnOptions<J extends DataTableColumnOptions<J>> extends
      *
      * @return
      */
-    public DataTablesSearchPanesOptions getSearchPanes() {
+    public DataTablesSearchPanesOptions<?> getSearchPanes() {
         if (searchPanes == null) {
-            searchPanes = new DataTablesSearchPanesOptions(tableOptions, true);
+            searchPanes = new DataTablesSearchPanesOptions<>(tableOptions, true);
         }
         return searchPanes;
     }
 
+    /**
+     * Sets the SearchPanes options for this column. SearchPanes is a DataTables Plus extension that needs a separate licence.
+     *
+     * @param searchPanes the column level SearchPanes options
+     * @return this options object
+     */
     @SuppressWarnings("unchecked")
-    public J setSearchPanes(DataTablesSearchPanesOptions searchPanes) {
+    public J setSearchPanes(DataTablesSearchPanesOptions<?> searchPanes) {
         this.searchPanes = searchPanes;
         return (J) this;
     }
 
     public String data;
 
+    /**
+     * @return the table options this column belongs to
+     */
     public DataTableOptions<?> getTableOptions() {
         return tableOptions;
     }
 
+    /**
+     * @return the data source property for the column
+     */
     public String getData() {
         return data;
     }
 
+    /**
+     * Sets the data source property for the column.
+     *
+     * @param data the property name or path in the row data
+     * @return this options object
+     */
     @SuppressWarnings("unchecked")
     public J setData(String data) {
         this.data = data;

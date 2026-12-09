@@ -741,7 +741,7 @@ public class DataTableOptions<J extends DataTableOptions<J>> extends JavaScriptP
      * <p>
      * SearchPanes can search DataTables for multiple values that have been selected across multiple panes. They also provide the ability to define custom search functions which cannot be achieved through a simple searchBox.
      */
-    private DataTablesSearchPanesOptions searchPanes;
+    private DataTablesSearchPanesOptions<?> searchPanes;
 
     /**
      * SearchPanes adds panes to the DataTable with the capability to search the DataTable by selecting rows in the panes. This is very useful when it comes to adding a more accessible searching feature and custom search capabilities.
@@ -750,9 +750,9 @@ public class DataTableOptions<J extends DataTableOptions<J>> extends JavaScriptP
      *
      * @return
      */
-    public DataTablesSearchPanesOptions getSearchPanes() {
+    public DataTablesSearchPanesOptions<?> getSearchPanes() {
         if (searchPanes == null) {
-            searchPanes = new DataTablesSearchPanesOptions(this, true);
+            searchPanes = new DataTablesSearchPanesOptions<>(this, true);
         }
         return searchPanes;
     }
@@ -766,7 +766,7 @@ public class DataTableOptions<J extends DataTableOptions<J>> extends JavaScriptP
      * @return
      */
     @SuppressWarnings("unchecked")
-    public J setSearchPanes(DataTablesSearchPanesOptions searchPanes) {
+    public J setSearchPanes(DataTablesSearchPanesOptions<?> searchPanes) {
         this.searchPanes = searchPanes;
         return (J) this;
     }
@@ -1693,6 +1693,9 @@ public class DataTableOptions<J extends DataTableOptions<J>> extends JavaScriptP
         return (J) this;
     }
 
+    /**
+     * @return the row data property used as the DOM id of each row
+     */
     public String getRowId() {
         return rowId;
     }
@@ -2313,6 +2316,12 @@ public class DataTableOptions<J extends DataTableOptions<J>> extends JavaScriptP
         return (J) this;
     }
 
+    /**
+     * Enables state saving and persists the table state in the browser local storage for the given table.
+     *
+     * @param table the table whose state is saved and restored
+     * @return this options object
+     */
     @SuppressWarnings("unchecked")
     @NotNull
     public J setStateSave(DataTable<?, ?> table) {
@@ -2426,10 +2435,19 @@ public class DataTableOptions<J extends DataTableOptions<J>> extends JavaScriptP
         return (J) this;
     }
 
+    /**
+     * @return the raw JSON used as the display data for the table
+     */
     public String getData() {
         return data;
     }
 
+    /**
+     * Sets the display data for the table.
+     *
+     * @param data the data as a raw JSON array, written without quoting
+     * @return this options object
+     */
     @NotNull
     @SuppressWarnings("unchecked")
     public J setData(String data) {

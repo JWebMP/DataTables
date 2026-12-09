@@ -43,10 +43,16 @@ public enum DataTablesSortables {
         this.reference = reference;
     }
 
+    /**
+     * @return the JavaScript reference that supplies this sorting plugin
+     */
     public JavascriptReference getReference() {
         return reference;
     }
 
+    /**
+     * @param reference the JavaScript reference that supplies this sorting plugin
+     */
     public void setReference(JavascriptReference reference) {
         this.reference = reference;
     }

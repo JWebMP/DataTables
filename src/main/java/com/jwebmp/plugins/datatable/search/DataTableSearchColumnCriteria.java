@@ -186,7 +186,7 @@ public class DataTableSearchColumnCriteria<J extends DataTableSearchColumnCriter
 
     @Override
     public boolean equals(Object obj) {
-        return columnNumber.equals(obj);
+        return obj instanceof DataTableSearchColumnCriteria<?> other && columnNumber.equals(other.columnNumber);
     }
 
     @Override

@@ -75,6 +75,6 @@ public class DataTableSearchOrderByCriteria<J extends DataTableSearchOrderByCrit
 
     @Override
     public boolean equals(Object obj) {
-        return columnNumber.equals(obj);
+        return obj instanceof DataTableSearchOrderByCriteria<?> other && columnNumber.equals(other.columnNumber);
     }
 }

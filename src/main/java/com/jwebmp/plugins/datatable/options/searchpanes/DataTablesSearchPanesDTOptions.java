@@ -2,35 +2,65 @@ package com.jwebmp.plugins.datatable.options.searchpanes;
 
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
-public class DataTablesSearchPanesDTOptions extends JavaScriptPart<DataTablesSearchPanesDTOptions> {
+public class DataTablesSearchPanesDTOptions<J extends DataTablesSearchPanesDTOptions<J>> extends JavaScriptPart<J> {
     private Boolean paging;
     private String pagingType;
     private Boolean search;
 
+    /**
+     * @return whether the pane tables page their rows
+     */
     public Boolean getPaging() {
         return paging;
     }
 
-    public DataTablesSearchPanesDTOptions setPaging(Boolean paging) {
+    /**
+     * Sets whether the pane tables page their rows.
+     *
+     * @param paging {@code true} to enable paging
+     * @return this options object
+     */
+    @SuppressWarnings("unchecked")
+    public J setPaging(Boolean paging) {
         this.paging = paging;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * @return the paging control type used by the pane tables
+     */
     public String getPagingType() {
         return pagingType;
     }
 
-    public DataTablesSearchPanesDTOptions setPagingType(String pagingType) {
+    /**
+     * Sets the paging control type used by the pane tables.
+     *
+     * @param pagingType the DataTables paging type
+     * @return this options object
+     */
+    @SuppressWarnings("unchecked")
+    public J setPagingType(String pagingType) {
         this.pagingType = pagingType;
-        return this;
+        return (J) this;
     }
 
+    /**
+     * @return whether the pane tables have a search box
+     */
     public Boolean getSearch() {
         return search;
     }
 
-    public DataTablesSearchPanesDTOptions setSearch(Boolean search) {
+    /**
+     * Sets whether the pane tables have a search box.
+     *
+     * @param search {@code true} to enable searching
+     * @return this options object
+     */
+    @SuppressWarnings("unchecked")
+    public J setSearch(Boolean search) {
         this.search = search;
-        return this;
+        return (J) this;
     }
 }

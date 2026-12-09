@@ -16,8 +16,8 @@ import java.util.regex.Pattern;
  */
 public class DataTableSearchRequest<J extends DataTableSearchRequest<J>> extends JavaScriptPart<J> {
 
-    private static final Pattern columnPattern = Pattern.compile("columns\\[(\\d)\\]\\[(.*)\\].*");
-    private static final Pattern orderPattern = Pattern.compile("order\\[(\\d)\\]\\[(.*)\\].*");
+    private static final Pattern columnPattern = Pattern.compile("columns\\[(\\d+)\\]\\[(.*)\\].*");
+    private static final Pattern orderPattern = Pattern.compile("order\\[(\\d+)\\]\\[(.*)\\].*");
 
     private Map<Integer, DataTableSearchColumnCriteria<?>> columns;
     private Map<Integer, DataTableSearchOrderByCriteria<?>> orderBys;
@@ -29,6 +29,11 @@ public class DataTableSearchRequest<J extends DataTableSearchRequest<J>> extends
     private Boolean searchRegex;
     private String searchValue;
 
+    /**
+     * Reads the server side DataTables request parameters (draw, start, length, search, ordering and column criteria) into this request.
+     *
+     * @param params the request parameter map; {@code null} values are skipped
+     */
     public void fromRequestMap(Map<String, String[]> params) {
         Map<String, String> readable = new TreeMap<>();
         params.forEach((key, value) -> {
@@ -81,7 +86,7 @@ public class DataTableSearchRequest<J extends DataTableSearchRequest<J>> extends
             group2 = group2.replaceAll("\\]", "\\.").replaceAll("\\[", "");
 
             if (getColumns().get(Integer.parseInt(group1)) == null) {
-                getColumns().put(Integer.parseInt(group1), new DataTableSearchColumnCriteria<>());
+                getColumns().put(Integer.parseInt(group1), new DataTableSearchColumnCriteria<>().setColumnNumber(Integer.parseInt(group1)));
             }
             DataTableSearchColumnCriteria<?> column = getColumns().get(Integer.parseInt(group1));
             switch (group2) {

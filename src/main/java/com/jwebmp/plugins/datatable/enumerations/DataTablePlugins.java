@@ -77,22 +77,37 @@ public enum DataTablePlugins {
         this.isCss = isCss;
     }
 
+    /**
+     * @return the file name of the plugin script or stylesheet
+     */
     public String getFilename() {
         return filename;
     }
 
+    /**
+     * @return {@code true} when this entry is an extension plugin rather than the core library
+     */
     public boolean isPlugin() {
         return isPlugin;
     }
 
+    /**
+     * @return {@code true} when this entry is a stylesheet
+     */
     public boolean isCss() {
         return isCss;
     }
 
+    /**
+     * @return the root path of the plugin script
+     */
     public String getPluginRootJSPath() {
         return pluginRootJSPath;
     }
 
+    /**
+     * @return the directory the plugin is delivered in
+     */
     public String getDirectoryName() {
         return directoryName;
     }

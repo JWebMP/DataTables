@@ -8,7 +8,7 @@ import com.jwebmp.plugins.datatable.options.DataTablesDomOptions;
 
 import java.util.List;
 
-public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearchPanesOptions> {
+public class DataTablesSearchPanesOptions<J extends DataTablesSearchPanesOptions<J>> extends JavaScriptPart<J> {
     @JsonIgnore
     private final DataTableOptions<?> dataTableOptions;
 
@@ -34,7 +34,7 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
     private Boolean controls;
 
     @JsonProperty("dtOpts")
-    private DataTablesSearchPanesDTOptions datatableOptions;
+    private DataTablesSearchPanesDTOptions<?> datatableOptions;
     /**
      * Deprecated. Set custom empty message
      */
@@ -83,9 +83,16 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
         this.dataTableOptions = dataTableOptions;
     }
 
-    public DataTablesSearchPanesOptions setColumnCount(int columnCount) {
+    /**
+     * Sets the layout to a fixed number of pane columns, rendered as {@code columns-N}.
+     *
+     * @param columnCount the number of columns
+     * @return this options object
+     */
+    @SuppressWarnings("unchecked")
+    public J setColumnCount(int columnCount) {
         this.layout = "columns-" + columnCount;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -103,9 +110,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param cascadePanes
      * @return
      */
-    public DataTablesSearchPanesOptions setCascadePanes(Boolean cascadePanes) {
+    @SuppressWarnings("unchecked")
+    public J setCascadePanes(Boolean cascadePanes) {
         this.cascadePanes = cascadePanes;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -123,9 +131,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param clear
      * @return
      */
-    public DataTablesSearchPanesOptions setClear(Boolean clear) {
+    @SuppressWarnings("unchecked")
+    public J setClear(Boolean clear) {
         this.clear = clear;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -143,9 +152,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param collapse
      * @return
      */
-    public DataTablesSearchPanesOptions setCollapse(Boolean collapse) {
+    @SuppressWarnings("unchecked")
+    public J setCollapse(Boolean collapse) {
         this.collapse = collapse;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -163,9 +173,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param columns
      * @return
      */
-    public DataTablesSearchPanesOptions setColumns(List<Integer> columns) {
+    @SuppressWarnings("unchecked")
+    public J setColumns(List<Integer> columns) {
         this.columns = columns;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -183,9 +194,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param controls
      * @return
      */
-    public DataTablesSearchPanesOptions setControls(Boolean controls) {
+    @SuppressWarnings("unchecked")
+    public J setControls(Boolean controls) {
         this.controls = controls;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -193,7 +205,7 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      *
      * @return
      */
-    public DataTablesSearchPanesDTOptions getDatatableOptions() {
+    public DataTablesSearchPanesDTOptions<?> getDatatableOptions() {
         return datatableOptions;
     }
 
@@ -203,9 +215,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param datatableOptions
      * @return
      */
-    public DataTablesSearchPanesOptions setDatatableOptions(DataTablesSearchPanesDTOptions datatableOptions) {
+    @SuppressWarnings("unchecked")
+    public J setDatatableOptions(DataTablesSearchPanesDTOptions<?> datatableOptions) {
         this.datatableOptions = datatableOptions;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -225,9 +238,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @return
      */
     @Deprecated
-    public DataTablesSearchPanesOptions setEmptyMessage(String emptyMessage) {
+    @SuppressWarnings("unchecked")
+    public J setEmptyMessage(String emptyMessage) {
         this.emptyMessage = emptyMessage;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -245,9 +259,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param hideCount
      * @return
      */
-    public DataTablesSearchPanesOptions setHideCount(Boolean hideCount) {
+    @SuppressWarnings("unchecked")
+    public J setHideCount(Boolean hideCount) {
         this.hideCount = hideCount;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -265,9 +280,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param initCollapsed
      * @return
      */
-    public DataTablesSearchPanesOptions setInitCollapsed(Boolean initCollapsed) {
+    @SuppressWarnings("unchecked")
+    public J setInitCollapsed(Boolean initCollapsed) {
         this.initCollapsed = initCollapsed;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -285,9 +301,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param layout
      * @return
      */
-    public DataTablesSearchPanesOptions setLayout(String layout) {
+    @SuppressWarnings("unchecked")
+    public J setLayout(String layout) {
         this.layout = layout;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -305,9 +322,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param orderable
      * @return
      */
-    public DataTablesSearchPanesOptions setOrderable(Boolean orderable) {
+    @SuppressWarnings("unchecked")
+    public J setOrderable(Boolean orderable) {
         this.orderable = orderable;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -325,9 +343,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param threshold
      * @return
      */
-    public DataTablesSearchPanesOptions setThreshold(Double threshold) {
+    @SuppressWarnings("unchecked")
+    public J setThreshold(Double threshold) {
         this.threshold = threshold;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -345,9 +364,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param viewCount
      * @return
      */
-    public DataTablesSearchPanesOptions setViewCount(Boolean viewCount) {
+    @SuppressWarnings("unchecked")
+    public J setViewCount(Boolean viewCount) {
         this.viewCount = viewCount;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -365,9 +385,10 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param viewTotal
      * @return
      */
-    public DataTablesSearchPanesOptions setViewTotal(Boolean viewTotal) {
+    @SuppressWarnings("unchecked")
+    public J setViewTotal(Boolean viewTotal) {
         this.viewTotal = viewTotal;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -385,8 +406,9 @@ public class DataTablesSearchPanesOptions extends JavaScriptPart<DataTablesSearc
      * @param show
      * @return
      */
-    public DataTablesSearchPanesOptions setShow(Boolean show) {
+    @SuppressWarnings("unchecked")
+    public J setShow(Boolean show) {
         this.show = show;
-        return this;
+        return (J) this;
     }
 }
