@@ -1,49 +1,49 @@
 package com.jwebmp.plugins.datatable.enumerations;
 
 public enum DataTablePlugins {
-    AutoFill("autoFill", true, true, "bower_components/datatables.net-autofill/js/dataTables.autoFill.min.js"),
+    AutoFill("autoFill", true, true, "node_modules/datatables.net-autofill/js/dataTables.autoFill.min.js"),
 
-    Buttons("buttons", true, true, "bower_components/datatables.net-buttons/js/dataTables.buttons.min.js"),
+    Buttons("buttons", true, true, "node_modules/datatables.net-buttons/js/dataTables.buttons.min.js"),
 
     ColReorder(
             "colReorder",
             "colreorder",
             true,
             true,
-            "bower_components/datatables.net-colreorder/js/dataTables.colReorder.min.js"),
+            "node_modules/datatables.net-colreorder/js/dataTables.colReorder.min.js"),
     FixedColumns(
             "fixedColumns",
             "fixedcolumns",
             true,
             true,
-            "bower_components/datatables.net-fixedcolumns/js/dataTables.fixedColumns.min.js"),
+            "node_modules/datatables.net-fixedcolumns/js/dataTables.fixedColumns.min.js"),
     FixedHeader(
             "fixedHeader",
             "fixedheader",
             true,
             true,
-            "bower_components/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"),
+            "node_modules/datatables.net-fixedheader/js/dataTables.fixedHeader.min.js"),
     KeyTable(
             "keyTable",
             "keytable",
             true,
             true,
-            "bower_components/datatables.net-keytable/js/dataTables.keyTable.min.js"),
-    Responsive("responsive", true, true, "bower_components/datatables.net-responsive/js/dataTables.responsive.min.js"),
+            "node_modules/datatables.net-keytable/js/dataTables.keyTable.min.js"),
+    Responsive("responsive", true, true, "node_modules/datatables.net-responsive/js/dataTables.responsive.min.js"),
     RowGroup(
             "rowGroup",
             "rowgroup",
             true,
             true,
-            "bower_components/datatables.net-rowgroup/js/dataTables.rowGroup.min.js"),
+            "node_modules/datatables.net-rowgroup/js/dataTables.rowGroup.min.js"),
     RowReorder(
             "rowReorder",
             "rowreorder",
             true,
             true,
-            "bower_components/datatables.net-rowreorder/js/dataTables.rowReorder.min.js"),
-    Scroller("scroller", true, true, "bower_components/datatables.net-scroller/js/dataTables.scroller.min.js"),
-    Select("select", true, true, "bower_components/datatables.net-select/js/dataTables.select.min.js"),
+            "node_modules/datatables.net-rowreorder/js/dataTables.rowReorder.min.js"),
+    Scroller("scroller", true, true, "node_modules/datatables.net-scroller/js/dataTables.scroller.min.js"),
+    Select("select", true, true, "node_modules/datatables.net-select/js/dataTables.select.min.js"),
     Sortable("sortable", false, false, null),
     ;
 
